@@ -63,7 +63,7 @@ export default async function ResultsPage({
       </p>
 
       {items.length === 0 && (
-        <p className="card">
+        <p className="card empty">
           {t("empty")} <a href={`/${locale}/questions?${query}`}>{t("changeAnswers")}</a>
         </p>
       )}
@@ -75,11 +75,11 @@ export default async function ResultsPage({
               <div className="card-head">
                 <div>
                   <h2 className="card-title">{item.companyName}</h2>
-                  <p className="muted small">{pick(locale, item.titleEn, item.titleAr)}</p>
+                  <p className="card-sub">{pick(locale, item.titleEn, item.titleAr)}</p>
                 </div>
                 <div className="price">
-                  <span className="muted small">{t("year1")}</span>
-                  <strong>{tc("aed", { amount: formatAmount(item.year1Fils, locale) })}</strong>
+                  <span className="price-label">{t("year1")}</span>
+                  <strong className="figure">{tc("aed", { amount: formatAmount(item.year1Fils, locale) })}</strong>
                 </div>
               </div>
               <VerificationBadge verified={item.verified} checkedAt={item.checkedAt} locale={locale} />
@@ -100,17 +100,22 @@ export default async function ResultsPage({
                   <dd>{days(item.turnaroundMin, item.turnaroundMax)}</dd>
                 </div>
               </dl>
-              <p className="small">
-                {item.rating !== null ? (
-                  <>
-                    <span aria-hidden="true">★</span> {formatRating(item.rating, locale)}{" "}
-                    <span className="muted">{t("reviews", { count: item.reviewCount })}</span>
-                  </>
-                ) : (
-                  <span className="muted">{t("noReviews")}</span>
-                )}
-              </p>
-              <p className="muted small">{t("updated", { date: formatDate(item.priceUpdatedAt, locale) })}</p>
+              <div className="card-meta">
+                <p>
+                  {item.rating !== null ? (
+                    <>
+                      <span aria-hidden="true" className="star">
+                        ★
+                      </span>{" "}
+                      <strong>{formatRating(item.rating, locale)}</strong>{" "}
+                      <span className="muted">{t("reviews", { count: item.reviewCount })}</span>
+                    </>
+                  ) : (
+                    <span className="muted">{t("noReviews")}</span>
+                  )}
+                </p>
+                <p className="muted">{t("updated", { date: formatDate(item.priceUpdatedAt, locale) })}</p>
+              </div>
               {item.renewalFils === null && <p className="warn">{t("renewalWarning")}</p>}
               {item.priceStale && <p className="warn">{t("stale")}</p>}
             </a>
