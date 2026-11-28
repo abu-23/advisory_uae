@@ -38,7 +38,7 @@ export default async function QuotePage({
         {tc("back")}
       </a>
       <h1>{t("title")}</h1>
-      <p className="muted">{t("from", { company: target.companyName })}</p>
+      <p className="lede">{t("from", { company: target.companyName })}</p>
 
       <section className="info-box">
         <h2 className="section-title">{t("willSee")}</h2>

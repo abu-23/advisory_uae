@@ -39,7 +39,7 @@ export default async function CompanyPage({
       </a>
       <h1>{profile.name}</h1>
       {pkg && (
-        <p className="muted">
+        <p className="lede">
           {t("packageLine", {
             title: pick(locale, pkg.titleEn, pkg.titleAr),
             amount: formatAmount(pkg.govFeesFils + pkg.serviceFeeFils, locale),
@@ -69,7 +69,7 @@ export default async function CompanyPage({
         <>
           <section className="card">
             <h2 className="section-title">{t("breakdown")}</h2>
-            <dl className="breakdown">
+            <dl className="breakdown receipt">
               <div>
                 <dt>{t("govFees")}</dt>
                 <dd>{tc("aed", { amount: formatAmount(pkg.govFeesFils, locale) })}</dd>
@@ -139,7 +139,10 @@ export default async function CompanyPage({
           {profile.rating !== null && (
             <span className="small">
               {" "}
-              <span aria-hidden="true">★</span> {formatRating(profile.rating, locale)}{" "}
+              <span aria-hidden="true" className="star">
+                ★
+              </span>{" "}
+              {formatRating(profile.rating, locale)}{" "}
               <span className="muted">{tr("reviews", { count: profile.reviewCount })}</span>
             </span>
           )}
@@ -152,7 +155,10 @@ export default async function CompanyPage({
             {profile.reviews.map((r) => (
               <li key={r.id} className="review">
                 <p className="small muted">
-                  {"★".repeat(r.rating)} · {r.isSample ? t("sampleReview") : t("verifiedCustomer", { date: formatDate(r.createdAt, locale) })}
+                  <span className="star" aria-hidden="true">
+                    {"★".repeat(r.rating)}
+                  </span>{" "}
+                  <span className="visually-hidden">{r.rating}/5</span> · {r.isSample ? t("sampleReview") : t("verifiedCustomer", { date: formatDate(r.createdAt, locale) })}
                 </p>
                 {/* Review text is user content: rendered as text, never as HTML. */}
                 <p>{r.text}</p>

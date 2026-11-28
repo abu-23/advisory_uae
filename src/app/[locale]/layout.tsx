@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { LocaleSwitch } from "@/components/LocaleSwitch";
 import { dirFor, routing } from "@/i18n/routing";
+import { plexArabic, plexSans } from "../fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,17 +32,21 @@ export default async function LocaleLayout({
   const t = await getTranslations("common");
 
   return (
-    <html lang={locale} dir={dirFor(locale)}>
+    <html lang={locale} dir={dirFor(locale)} className={`${plexSans.variable} ${plexArabic.variable}`}>
       <body>
         <NextIntlClientProvider>
           <div className="sample-banner" role="note">
             {t("sampleBanner")}
           </div>
           <header className="topbar">
-            <span className="brand">{t("brand")}</span>
-            <Suspense>
-              <LocaleSwitch label={t("switchLanguage")} title={t("switchLanguageLabel")} />
-            </Suspense>
+            <div className="topbar-inner">
+              <a href={`/${locale}`} className="brand">
+                {t("brand")}
+              </a>
+              <Suspense>
+                <LocaleSwitch label={t("switchLanguage")} title={t("switchLanguageLabel")} />
+              </Suspense>
+            </div>
           </header>
           <main className="page">{children}</main>
         </NextIntlClientProvider>

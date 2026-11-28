@@ -18,13 +18,13 @@ export default async function PickServicesPage({
   return (
     <form action={`/${locale}/questions`} method="get" className="stack">
       <h1>{t("title")}</h1>
-      <p className="muted">{t("intro")}</p>
+      <p className="lede">{t("intro")}</p>
       {error === "pick" && (
         <p className="alert" role="alert">
           {t("pickOne")}
         </p>
       )}
-      <fieldset className="stack-sm">
+      <fieldset className="choice-group">
         <legend className="visually-hidden">{t("title")}</legend>
         {SERVICES.map((s) => (
           <label key={s} className="choice-card">
